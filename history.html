@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Match History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🏏 Match History</h1>
+
+    <br>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Match</th>
+
+            <th>Overs</th>
+
+            <th>Score</th>
+
+            <th>Status</th>
+
+            <th>Date</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% if matches %}
+
+            {% for match in matches %}
+
+            <tr>
+
+                <td>{{ match.id }}</td>
+
+                <td>
+                    {{ match.team1 }}
+                    <br>
+                    VS
+                    <br>
+                    {{ match.team2 }}
+                </td>
+
+                <td>{{ match.overs }}</td>
+
+                <td>
+
+                    {{ match.total_runs }}/{{ match.wickets }}
+
+                    <br>
+
+                    ({{ (match.balls//6) }}.{{ (match.balls%6) }})
+
+                </td>
+
+                <td>
+
+                    {% if match.status=="LIVE" %}
+
+                        🟢 LIVE
+
+                    {% else %}
+
+                        ✅ COMPLETED
+
+                    {% endif %}
+
+                </td>
+
+                <td>{{ match.created_at }}</td>
+
+                <td>
+
+                    {% if match.status=="LIVE" %}
+
+                    <a href="/continue/{{ match.id }}">
+
+                        <button class="continue-btn">
+
+                            ▶ Continue
+
+                        </button>
+
+                    </a>
+
+                    {% endif %}
+
+                    <br><br>
+
+                    <a href="/delete/{{ match.id }}"
+                       onclick="return confirm('Delete this match?')">
+
+                        <button class="delete-btn">
+
+                            🗑 Delete
+
+                        </button>
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <tr>
+
+                <td colspan="7">
+
+                    No Matches Found
+
+                </td>
+
+            </tr>
+
+        {% endif %}
+
+        </tbody>
+
+    </table>
+
+    <br><br>
+
+    <a href="/">
+
+        <button class="start-btn">
+
+            ➕ New Match
+
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

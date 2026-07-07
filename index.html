@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>🏏 Cricket Scoreboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🏏 Cricket Scoreboard</h1>
+
+        <p class="subtitle">
+            Create a New Cricket Match
+        </p>
+
+        <form action="/start_match" method="POST">
+
+            <label>Team 1</label>
+
+            <input
+                type="text"
+                name="team1"
+                placeholder="Enter Team 1 Name"
+                required>
+
+            <label>Team 2</label>
+
+            <input
+                type="text"
+                name="team2"
+                placeholder="Enter Team 2 Name"
+                required>
+
+            <label>Overs</label>
+
+            <input
+                type="number"
+                name="overs"
+                min="1"
+                max="50"
+                value="20"
+                required>
+
+            <br><br>
+
+            <button class="start-btn"
+                    type="submit">
+
+                🏏 Start Match
+
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="/history">
+
+            <button class="history-btn">
+
+                📜 Match History
+
+            </button>
+
+        </a>
+
+    </div>
+
+    <br>
+
+    <div class="features">
+
+        <div class="feature-card">
+
+            <h3>🏏 Live Scoring</h3>
+
+            <p>
+                Score every ball with live updates.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>💾 Save Matches</h3>
+
+            <p>
+                Save every completed match permanently.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>📊 Statistics</h3>
+
+            <p>
+                View score, overs and complete match history.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Full Cricket Scorecard</title>
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>🏏 Full Scorecard</h1>
+
+
+
+<!-- Match Summary -->
+
+<div class="score-card">
+
+
+<h2>
+
+{{match["team1"]}} vs {{match["team2"]}}
+
+</h2>
+
+
+
+<h1>
+
+{{match["total_runs"]}} / {{match["wickets"]}}
+
+</h1>
+
+
+
+<h3>
+
+Overs :
+
+{{match["balls"]//6}}.{{match["balls"]%6}}
+
+/
+
+{{match["overs"]}}
+
+</h3>
+
+
+
+</div>
+
+
+
+
+
+<hr>
+
+
+
+<!-- =========================
+     BATTING SCORECARD
+========================= -->
+
+
+<h2>🏏 Batting Scorecard</h2>
+
+
+
+<table>
+
+
+<thead>
+
+
+<tr>
+
+<th>Batsman</th>
+
+<th>Runs</th>
+
+<th>Balls</th>
+
+<th>4s</th>
+
+<th>6s</th>
+
+<th>Strike Rate</th>
+
+<th>Status</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+
+<tbody>
+
+
+
+{% for player in batting %}
+
+
+
+<tr>
+
+
+<td>
+
+{{player["player"]}}
+
+</td>
+
+
+
+<td>
+
+{{player["runs"]}}
+
+</td>
+
+
+
+<td>
+
+{{player["balls"]}}
+
+</td>
+
+
+
+<td>
+
+{{player["fours"]}}
+
+</td>
+
+
+
+<td>
+
+{{player["sixes"]}}
+
+</td>
+
+
+
+<td>
+
+
+{% if player["balls"] > 0 %}
+
+
+{{ "%.2f"|format(
+(player["runs"] / player["balls"]) * 100
+) }}
+
+
+
+{% else %}
+
+
+0.00
+
+
+
+{% endif %}
+
+
+
+</td>
+
+
+
+
+<td>
+
+{{player["status"]}}
+
+</td>
+
+
+
+</tr>
+
+
+
+{% endfor %}
+
+
+
+
+</tbody>
+
+
+</table>
+
+
+
+
+
+
+<hr>
+
+
+
+
+
+<!-- =========================
+     BOWLING SCORECARD
+========================= -->
+
+
+<h2>🎯 Bowling Scorecard</h2>
+
+
+
+
+<table>
+
+
+<thead>
+
+
+<tr>
+
+<th>Bowler</th>
+
+<th>Overs</th>
+
+<th>Runs</th>
+
+<th>Wickets</th>
+
+<th>Economy</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody>
+
+
+
+{% for bowler in bowling %}
+
+
+
+<tr>
+
+
+
+<td>
+
+{{bowler["bowler"]}}
+
+</td>
+
+
+
+
+<td>
+
+{{bowler["balls"]//6}}.{{bowler["balls"]%6}}
+
+</td>
+
+
+
+
+<td>
+
+{{bowler["runs"]}}
+
+</td>
+
+
+
+
+<td>
+
+{{bowler["wickets"]}}
+
+</td>
+
+
+
+
+<td>
+
+
+
+{% if bowler["balls"] > 0 %}
+
+
+
+{{ "%.2f"|format(
+bowler["runs"]/(bowler["balls"]/6)
+) }}
+
+
+
+{% else %}
+
+
+0.00
+
+
+
+{% endif %}
+
+
+
+</td>
+
+
+
+</tr>
+
+
+
+{% endfor %}
+
+
+
+</tbody>
+
+
+
+</table>
+
+
+
+
+
+
+
+<br>
+
+
+
+<a href="/">
+
+
+<button class="history-btn">
+
+🏠 Home
+
+</button>
+
+
+</a>
+
+
+
+
+<a href="/history">
+
+
+<button class="history-btn">
+
+📜 Match History
+
+</button>
+
+
+</a>
+
+
+
+
+</div>
+
+
+
+</body>
+
+
+</html>

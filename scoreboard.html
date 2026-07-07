@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Cricket Scoreboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🏏 Live Cricket Scoreboard</h1>
+
+        <h2>{{ team1 }} vs {{ team2 }}</h2>
+
+        <!-- Hidden Match ID -->
+        <input
+            type="hidden"
+            id="matchId"
+            value="{{ match_id }}">
+
+        <!-- Score Card -->
+        <div class="score-card">
+
+            <h1 id="score">
+                {{ saved_runs | default(0) }} / {{ saved_wickets | default(0) }}
+            </h1>
+
+            <h3 id="overs">
+                Overs : {{ (saved_balls | default(0) // 6) }}.{{ (saved_balls | default(0) % 6) }} / {{ overs }}
+            </h3>
+
+            <h3 id="runRate">
+                Run Rate : 0.00
+            </h3>
+
+        </div>
+
+        <hr>
+
+        <!-- Players -->
+
+        <div class="players">
+
+            <div class="player-box">
+
+                <label for="striker">Striker</label>
+
+                <input
+                    type="text"
+                    id="striker"
+                    placeholder="Enter Striker">
+
+            </div>
+
+            <div class="player-box">
+
+                <label for="nonStriker">Non Striker</label>
+
+                <input
+                    type="text"
+                    id="nonStriker"
+                    placeholder="Enter Non Striker">
+
+            </div>
+
+            <div class="player-box">
+
+                <label for="bowler">Bowler</label>
+
+                <input
+                    type="text"
+                    id="bowler"
+                    placeholder="Enter Bowler">
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <!-- Runs -->
+
+        <h2>Runs</h2>
+
+        <div class="buttons">
+
+            <button onclick="addRuns(0)">0</button>
+            <button onclick="addRuns(1)">1</button>
+            <button onclick="addRuns(2)">2</button>
+            <button onclick="addRuns(3)">3</button>
+            <button onclick="addRuns(4)">4</button>
+            <button onclick="addRuns(6)">6</button>
+
+        </div>
+
+        <hr>
+
+        <!-- Extras -->
+
+        <h2>Extras</h2>
+
+        <div class="buttons">
+
+            <button onclick="wide()">Wide</button>
+            <button onclick="noBall()">No Ball</button>
+            <button onclick="bye()">Bye</button>
+            <button onclick="legBye()">Leg Bye</button>
+
+        </div>
+
+        <hr>
+
+        <!-- Other -->
+
+        <h2>Other</h2>
+
+        <div class="buttons">
+
+            <button
+                class="wicket-btn"
+                onclick="wicket()">
+                ❌ Wicket
+            </button>
+
+            <button
+                class="undo-btn"
+                onclick="undo()">
+                ↩ Undo
+            </button>
+
+        </div>
+
+        <br>
+
+        <div class="buttons">
+
+            <button
+                class="save-btn"
+                onclick="saveMatch()">
+                💾 Save Match
+            </button>
+
+        </div>
+
+        <hr>
+
+        <!-- Ball History -->
+
+        <h2>Ball by Ball History</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Ball</th>
+                    <th>Result</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="history">
+
+            </tbody>
+
+        </table>
+
+        <br>
+
+        <a href="{{ url_for('history') }}">
+
+            <button
+                type="button"
+                class="history-btn">
+
+                📜 Match History
+
+            </button>
+
+        </a>
+
+    </div>
+
+    <script>
+
+        const savedRuns = Number("{{ saved_runs | default(0) }}");
+        const savedWickets = Number("{{ saved_wickets | default(0) }}");
+        const savedBalls = Number("{{ saved_balls | default(0) }}");
+
+    </script>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
